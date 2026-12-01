@@ -61,6 +61,10 @@ import {
   CrushItProgressionState,
   CrushItStageResultPayload,
 } from '../../shared/crushit/types';
+import {
+  PieceItProgressionState,
+  PieceItStageResultPayload,
+} from '../../shared/pieceit/types';
 
 const DEFAULT_PROD_API_BASE_URL = 'https://enscribe-game.fly.dev';
 const envApiBase = (
@@ -890,6 +894,20 @@ export const api = {
   recordCrushItStageResult: (playerId: string, payload: CrushItStageResultPayload) =>
     request<CrushItProgressionState>(
       `/api/crushit/progress/${encodeURIComponent(playerId)}/stage`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  // ==================== PIECEIT PROGRESSION ====================
+  getPieceItProgress: (playerId: string) =>
+    request<PieceItProgressionState>(
+      `/api/pieceit/progress/${encodeURIComponent(playerId)}`
+    ),
+  recordPieceItStageResult: (playerId: string, payload: PieceItStageResultPayload) =>
+    request<PieceItProgressionState>(
+      `/api/pieceit/progress/${encodeURIComponent(playerId)}/stage`,
       {
         method: 'POST',
         body: JSON.stringify(payload),

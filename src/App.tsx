@@ -38,6 +38,7 @@ import {
   ChangeItRoom,
   ChainItPracticeConfig,
   CrushItProgressionState,
+  PieceItProgressionState,
 } from '../shared/types';
 import {
   createDefaultCrushItProgress,
@@ -46,6 +47,13 @@ import {
 } from './games/crushit/progressionStore';
 import { CrushItStageSelectScreen } from './screens/crushit/CrushItStageSelectScreen';
 import { CrushItGameplayScreen } from './screens/crushit/CrushItGameplayScreen';
+import {
+  createDefaultPieceItProgress,
+  loadPieceItProgressSynced,
+  recordPieceItStageResultSynced,
+} from './games/pieceit/progressionStore';
+import { PieceItStageSelectScreen } from './screens/pieceit/PieceItStageSelectScreen';
+import { PieceItGameplayScreen } from './screens/pieceit/PieceItGameplayScreen';
 import {
   ALL_CHANGEIT_ADVENTURE_STAGES,
 } from '../shared/changeit/adventureCatalog';
@@ -152,7 +160,9 @@ import { GameplayScreen } from './screens/GameplayScreen';
 
 type ActiveRoute =
   | { view: 'hub' }
-  | { view: 'game_intro'; gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' }
+  | { view: 'game_intro'; gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'pieceit' }
+  | { view: 'pieceit_stages' }
+  | { view: 'pieceit_play'; stageNumber: number }
   | { view: 'crushit_stages' }
   | { view: 'crushit_play'; stageNumber: number }
   | { view: 'changeit_home' }
@@ -284,6 +294,9 @@ export const App: React.FC = () => {
     useState<ChangeItLeaderboardResponse | null>(null);
   const [crushItProgression, setCrushItProgression] = useState<CrushItProgressionState>(() =>
     createDefaultCrushItProgress('guest')
+  );
+  const [pieceItProgression, setPieceItProgression] = useState<PieceItProgressionState>(() =>
+    createDefaultPieceItProgress('guest')
   );
 
   const [templates, setTemplates] = useState<Template[]>([]);
@@ -545,13 +558,18 @@ export const App: React.FC = () => {
         current.view === 'guessit_entry' ||
         current.view === 'twistit_home' ||
         current.view === 'changeit_home' ||
-        current.view === 'crushit_stages'
+        current.view === 'crushit_stages' ||
+        current.view === 'pieceit_stages'
       ) {
         setRoute({ view: 'hub' });
         return;
       }
       if (current.view === 'crushit_play') {
         setRoute({ view: 'crushit_stages' });
+        return;
+      }
+      if (current.view === 'pieceit_play') {
+        setRoute({ view: 'pieceit_stages' });
         return;
       }
       if (
@@ -735,6 +753,14 @@ export const App: React.FC = () => {
     ) {
       loadCrushItProgressSynced(activeProfileId, Boolean(playerSession?.isOffline || isOffline))
         .then(setCrushItProgression)
+        .catch(() => undefined);
+    }
+    if (
+      activeProfileId &&
+      (route.view === 'pieceit_stages' || route.view === 'pieceit_play')
+    ) {
+      loadPieceItProgressSynced(activeProfileId, Boolean(playerSession?.isOffline || isOffline))
+        .then(setPieceItProgression)
         .catch(() => undefined);
     }
   }, [activeProfileId, playerSession?.isOffline, isOffline, route.view]);
@@ -2008,9 +2034,44 @@ export const App: React.FC = () => {
               setRoute({ view: 'changeit_home' });
             } else if (route.gameId === 'crushit') {
               setRoute({ view: 'crushit_stages' });
+            } else if (route.gameId === 'pieceit') {
+              setRoute({ view: 'pieceit_stages' });
             } else {
               setRoute({ view: 'tab', tab: 'home' });
             }
+          }}
+        />
+      );
+    }
+
+    if (route.view === 'pieceit_stages') {
+      return (
+        <PieceItStageSelectScreen
+          progression={pieceItProgression}
+          onExitToHub={() => setRoute({ view: 'hub' })}
+          onPlayStage={(stageNumber) => setRoute({ view: 'pieceit_play', stageNumber })}
+        />
+      );
+    }
+
+    if (route.view === 'pieceit_play') {
+      return (
+        <PieceItGameplayScreen
+          stageNumber={route.stageNumber}
+          progression={pieceItProgression}
+          onBackToStages={() => setRoute({ view: 'pieceit_stages' })}
+          onSelectStage={(nextStageNumber) =>
+            setRoute({ view: 'pieceit_play', stageNumber: nextStageNumber })
+          }
+          onRecordStageResult={(payload) => {
+            recordPieceItStageResultSynced(
+              playerSession.playerId,
+              pieceItProgression,
+              payload,
+              Boolean(isOffline || playerSession.isOffline)
+            )
+              .then(setPieceItProgression)
+              .catch(() => undefined);
           }}
         />
       );

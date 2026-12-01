@@ -62,6 +62,7 @@ import {
   StoredChangeItMatch,
 } from './games/changeit/ChangeItStateStore.js';
 import { CrushItStateStore } from './games/crushit/CrushItStateStore.js';
+import { PieceItStateStore } from './games/pieceit/PieceItStateStore.js';
 import { getChangeItServerData } from './games/changeit/serverVocab.js';
 import { ChangeItRoom } from '../shared/changeit/types.js';
 import { TwistItRoomView } from '../shared/twistit/types.js';
@@ -214,6 +215,10 @@ export function createEnscribeApp(
   });
 
   const crushItStore = new CrushItStateStore({
+    forceLocalMemory: options.forceLocalGuestMemory,
+  });
+
+  const pieceItStore = new PieceItStateStore({
     forceLocalMemory: options.forceLocalGuestMemory,
   });
 
@@ -3456,6 +3461,46 @@ export function createEnscribeApp(
         wordsFormed: Number(body.wordsFormed) || 0,
         longestWordLength: Number(body.longestWordLength) || 0,
         powerUpsUsed: Number(body.powerUpsUsed) || 0,
+      });
+      res.json(updated);
+    })
+  );
+
+  // ==================== PIECEIT PROGRESSION ====================
+  app.get(
+    '/api/pieceit/progress/:playerId',
+    handleGridItApi(async (req, res) => {
+      const playerId = String(req.params.playerId || '').trim();
+      if (!playerId) {
+        res.status(400).json({ error: 'playerId is required' });
+        return;
+      }
+      res.json(await pieceItStore.getProgress(playerId));
+    })
+  );
+
+  app.post(
+    '/api/pieceit/progress/:playerId/stage',
+    handleGridItApi(async (req, res) => {
+      const playerId = String(req.params.playerId || '').trim();
+      if (!playerId) {
+        res.status(400).json({ error: 'playerId is required' });
+        return;
+      }
+      const body = req.body ?? {};
+      const stageNumber = Number(body.stageNumber);
+      if (!Number.isInteger(stageNumber) || stageNumber < 1 || stageNumber > 30) {
+        res.status(400).json({ error: 'stageNumber must be between 1 and 30' });
+        return;
+      }
+      const updated = await pieceItStore.recordStageResult(playerId, {
+        stageNumber,
+        completed: Boolean(body.completed),
+        score: Number(body.score) || 0,
+        stars: Number(body.stars) || 0,
+        piecesPlaced: Number(body.piecesPlaced) || 1,
+        linesCleared: Number(body.linesCleared) || 0,
+        wrongGuesses: Number(body.wrongGuesses) || 0,
       });
       res.json(updated);
     })

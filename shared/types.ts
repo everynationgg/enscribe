@@ -1,4 +1,11 @@
-export type GameModuleId = 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit';
+export type GameModuleId =
+  | 'chain_clash'
+  | 'gridit'
+  | 'guessit'
+  | 'twistit'
+  | 'changeit'
+  | 'crushit'
+  | 'pieceit';
 
 export interface GameModuleDescriptor {
   id: GameModuleId;
@@ -19,13 +26,22 @@ export interface HubGameTile {
   tagline: string;
   status: 'playable' | 'coming_soon';
   badgeText: string;
-  themeVariant: 'chainit' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'coming_soon';
+  themeVariant:
+    | 'chainit'
+    | 'gridit'
+    | 'guessit'
+    | 'twistit'
+    | 'changeit'
+    | 'crushit'
+    | 'pieceit'
+    | 'coming_soon';
   gameId?: GameModuleId;
 }
 
 export * from './twistit/types.js';
 export * from './changeit/types.js';
 export * from './crushit/types.js';
+export * from './pieceit/types.js';
 
 export interface GuestSession {
   sessionId: string;

@@ -1,0 +1,819 @@
+/* ==================== PIECEIT — UNIFIED POLYOMINO & CLUE WORD PUZZLE UI ==================== */
+
+.pi7-shell {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 40% at 22% 8%, rgba(45, 212, 191, 0.2) 0%, transparent 62%),
+    radial-gradient(ellipse 85% 45% at 85% 30%, rgba(139, 92, 246, 0.3) 0%, transparent 64%),
+    linear-gradient(180deg, #07135e 0%, #0b1c7a 44%, #131d86 80%, #091254 100%);
+  color: #ffffff;
+  font-family: var(--font-ui);
+}
+
+/* ---------- Responsive Single-Screen Gameplay Layout (Zero Scroll) ---------- */
+.pi7-play-shell {
+  position: relative;
+  flex: 1;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-top: max(6px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse 92% 36% at 50% 6%, rgba(168, 85, 247, 0.3) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 42% at 15% 55%, rgba(20, 184, 166, 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, #071258 0%, #0b1a74 46%, #111c7d 78%, #08114e 100%);
+  color: #ffffff;
+  overscroll-behavior: none;
+}
+
+.pi7-play-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+/* ---------- Top Header ---------- */
+.pi7-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  flex-shrink: 0;
+}
+
+.pi7-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pi7-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(165, 198, 255, 0.45);
+  background: linear-gradient(180deg, rgba(52, 68, 174, 0.9) 0%, rgba(24, 34, 118, 0.96) 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(4, 10, 48, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  padding: 0;
+}
+
+.pi7-icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.pi7-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pi7-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pi7-brand-crown {
+  width: 28px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.pi7-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
+.pi7-brand-enscribe {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #b4c6ff;
+}
+
+.pi7-brand-title {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pi7-brand-title-it {
+  color: #ffd84a;
+}
+
+.pi7-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Clue Banner Card (Mockup-Faithful Pink -> Violet -> Blue Gradient) ---------- */
+.pi7-clue-card {
+  width: 100%;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  background: linear-gradient(102deg, #f059b5 0%, #9b5de5 50%, #4876ff 100%);
+  box-shadow:
+    0 8px 22px rgba(15, 23, 92, 0.5),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  padding: 8px 13px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.pi7-clue-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fef08a;
+}
+
+.pi7-clue-len-pill {
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: rgba(12, 18, 76, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.pi7-clue-text {
+  margin: 0;
+  font-size: clamp(15px, 4.2vw, 17.5px);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  text-shadow: 0 1.5px 4px rgba(18, 12, 68, 0.45);
+}
+
+/* ---------- 8x8 Recessed Navy Puzzle Board ---------- */
+.pi7-board-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.pi7-board-frame {
+  position: relative;
+  width: min(calc(100vw - 20px), 400px, calc(100dvh - 348px));
+  height: min(calc(100vw - 20px), 400px, calc(100dvh - 348px));
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(12, 24, 92, 0.96) 0%, rgba(7, 15, 64, 0.99) 100%);
+  border: 2px solid rgba(96, 165, 250, 0.58);
+  box-shadow:
+    0 12px 28px rgba(3, 8, 42, 0.65),
+    0 0 22px rgba(56, 189, 248, 0.22),
+    inset 0 2px 8px rgba(2, 6, 32, 0.78);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pi7-board-frame.is-paused {
+  border-color: rgba(253, 224, 71, 0.65);
+  box-shadow:
+    0 12px 28px rgba(3, 8, 42, 0.65),
+    0 0 24px rgba(253, 224, 71, 0.25);
+}
+
+.pi7-board-frame.is-invalid-pulse {
+  animation: pi7Shake 0.28s ease;
+}
+
+.pi7-board-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+/* Golden Sparkle Line-Clear Beam (Mockup Right Panel) */
+.pi7-clear-fx-layer {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  z-index: 15;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.pi7-clear-beam-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12.5%;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(251, 191, 36, 0.18) 0%,
+      rgba(254, 240, 138, 0.92) 45%,
+      #ffffff 50%,
+      rgba(254, 240, 138, 0.92) 55%,
+      rgba(251, 191, 36, 0.18) 100%
+    );
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.92);
+  animation: pi7LineClearFlash 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pi7-clear-beam-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12.5%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(251, 191, 36, 0.18) 0%,
+      rgba(254, 240, 138, 0.92) 45%,
+      #ffffff 50%,
+      rgba(254, 240, 138, 0.92) 55%,
+      rgba(251, 191, 36, 0.18) 100%
+    );
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.92);
+  animation: pi7LineClearFlash 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating Drag Ghost on Touch / Mouse */
+.pi7-drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 90;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 12px 20px rgba(3, 8, 38, 0.7));
+}
+
+/* ---------- 3-Piece Tray (Immediately Below Board in Placing Phase) ---------- */
+.pi7-tray-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+.pi7-tray-slots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  height: 100%;
+}
+
+.pi7-tray-slot {
+  position: relative;
+  height: 100%;
+  border-radius: 15px;
+  border: 1.5px solid rgba(129, 140, 248, 0.28);
+  background: rgba(10, 18, 76, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pi7-tray-slot.is-empty {
+  opacity: 0.3;
+  cursor: default;
+  border-style: dashed;
+}
+
+.pi7-tray-slot.is-selected {
+  border: 2px solid #fde047;
+  background: rgba(49, 46, 152, 0.72);
+  box-shadow: 0 0 16px rgba(253, 224, 71, 0.42);
+  transform: translateY(-2px);
+}
+
+.pi7-rotate-btn {
+  width: 52px;
+  height: 100%;
+  border-radius: 15px;
+  border: 1.5px solid rgba(165, 243, 252, 0.55);
+  background: linear-gradient(180deg, rgba(36, 56, 168, 0.9) 0%, rgba(18, 30, 110, 0.96) 100%);
+  color: #e0f2fe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(4, 10, 48, 0.4);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.pi7-rotate-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.pi7-rotate-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* ---------- Collected Letters Rack & Locked / Unlocked Answer Dock ---------- */
+.pi7-rack-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.pi7-rack-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  width: 100%;
+  padding: 2px 0;
+}
+
+/* Glossy Lavender-White Key Tiles (Exact Mockup Style — Identical for Real & Decoys!) */
+.pi7-rack-tile {
+  width: 41px;
+  height: 41px;
+  border-radius: 11px;
+  border: 1.5px solid #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #ede7ff 58%, #d4c6ff 100%);
+  box-shadow:
+    0 4px 0 #8f7ae5,
+    0 6px 12px rgba(5, 10, 48, 0.48),
+    inset 0 1.5px 0 #ffffff;
+  color: #36198c;
+  font-size: 20px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, opacity 0.14s ease, filter 0.12s ease;
+  animation: pi7TileArrive 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.pi7-rack-tile.is-compact {
+  width: 36px;
+  height: 37px;
+  font-size: 17.5px;
+  border-radius: 9px;
+}
+
+.pi7-rack-tile.is-locked-rack {
+  cursor: default;
+}
+
+.pi7-rack-tile.is-used-in-slot {
+  opacity: 0.28;
+  transform: translateY(2px) scale(0.94);
+  box-shadow: 0 1px 0 #8f7ae5;
+}
+
+.pi7-rack-tile:active:not(.is-locked-rack) {
+  transform: translateY(2px) scale(0.95);
+}
+
+.pi7-rack-empty-hint {
+  font-size: 12px;
+  font-weight: 800;
+  color: #93c5fd;
+  opacity: 0.85;
+}
+
+/* Locked Explanation Pill */
+.pi7-locked-bar {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(165, 180, 252, 0.32);
+  background: linear-gradient(180deg, rgba(56, 64, 138, 0.56) 0%, rgba(34, 42, 106, 0.72) 100%);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Unlocked Answer Slots Panel */
+.pi7-answer-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: pi7UnlockReveal 0.34s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.pi7-answer-panel.is-wrong-shake {
+  animation: pi7Shake 0.34s ease;
+}
+
+.pi7-slots-line-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.pi7-slots-hairline {
+  flex: 1;
+  max-width: 44px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.72), transparent);
+}
+
+.pi7-slots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.pi7-answer-slot {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 2px solid rgba(253, 224, 71, 0.82);
+  background: rgba(15, 23, 88, 0.78);
+  box-shadow:
+    0 0 12px rgba(251, 191, 36, 0.22),
+    inset 0 2px 5px rgba(2, 6, 32, 0.65);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.pi7-answer-slot.is-compact {
+  width: 36px;
+  height: 38px;
+  font-size: 17.5px;
+  border-radius: 9px;
+}
+
+.pi7-answer-slot.is-filled {
+  border-color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #ede7ff 58%, #d4c6ff 100%);
+  color: #36198c;
+  box-shadow:
+    0 3px 0 #8f7ae5,
+    0 0 14px rgba(253, 224, 71, 0.45);
+}
+
+.pi7-answer-slot.is-swap-selected {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2.5px #38bdf8, 0 0 16px rgba(56, 189, 248, 0.75);
+  transform: translateY(-2px);
+}
+
+.pi7-choose-caption {
+  font-size: 12.5px;
+  font-weight: 800;
+  font-style: italic;
+  color: #e2e8f0;
+  line-height: 1.1;
+}
+
+.pi7-choose-caption.is-error {
+  font-style: normal;
+  color: #fda4af;
+}
+
+.pi7-answer-actions {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 7px;
+  width: 100%;
+}
+
+.pi7-util-btn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(180, 188, 255, 0.44);
+  background: linear-gradient(180deg, rgba(52, 62, 158, 0.85) 0%, rgba(28, 36, 114, 0.95) 100%);
+  color: #e0e7ff;
+  font-size: 12.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.pi7-util-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pi7-submit-btn {
+  height: 40px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(254, 240, 138, 0.88);
+  background: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 50%, #6366f1 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.52);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.pi7-submit-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pi7-submit-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ---------- Stage Selection Map & Difficulty Picker ---------- */
+.pi7-map-scroll {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 12px max(22px, env(safe-area-inset-bottom));
+  scrollbar-width: none;
+}
+
+.pi7-map-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pi7-map-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pi7-diff-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.pi7-diff-card {
+  border-radius: 16px;
+  border: 1.5px solid rgba(165, 180, 252, 0.34);
+  background: rgba(18, 28, 102, 0.88);
+  padding: 9px 8px;
+  color: #dbeafe;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pi7-diff-card.is-active {
+  border: 2px solid #fde047;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.38);
+  transform: translateY(-1px);
+}
+
+.pi7-hero-card {
+  border-radius: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.68);
+  background: linear-gradient(125deg, #0d9488 0%, #2563eb 52%, #7c3aed 100%);
+  padding: 14px 16px;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pi7-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.pi7-stage-card {
+  border-radius: 18px;
+  border: 1.5px solid rgba(165, 180, 252, 0.34);
+  background: linear-gradient(160deg, rgba(34, 46, 146, 0.92) 0%, rgba(17, 26, 98, 0.96) 100%);
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(4, 10, 48, 0.4);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.pi7-stage-card:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.pi7-stage-card.is-locked {
+  opacity: 0.52;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.pi7-stage-card.is-next {
+  border: 2px solid #fde047;
+  background: linear-gradient(155deg, rgba(13, 148, 136, 0.92) 0%, rgba(59, 130, 246, 0.94) 100%);
+  box-shadow: 0 0 0 1px rgba(254, 240, 138, 0.45), 0 10px 24px rgba(20, 184, 166, 0.4);
+}
+
+.pi7-stage-card.is-completed {
+  border-color: rgba(52, 211, 153, 0.65);
+}
+
+.pi7-cta-primary {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  background: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 52%, #6366f1 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.46), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+.pi7-cta-secondary {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(180, 188, 255, 0.48);
+  background: rgba(24, 34, 120, 0.9);
+  color: #e0e7ff;
+  font-size: 13.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+/* ---------- Modals ---------- */
+.pi7-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(5, 9, 38, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.pi7-modal-card {
+  width: 100%;
+  max-width: 396px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  border-radius: 24px;
+  border: 2px solid rgba(165, 243, 252, 0.72);
+  background: linear-gradient(170deg, rgba(36, 48, 156, 0.98) 0%, rgba(16, 23, 94, 0.99) 100%);
+  box-shadow: 0 20px 50px rgba(3, 6, 32, 0.75);
+  padding: 18px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pi7LineClearFlash {
+  0% {
+    opacity: 0.98;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pi7TileArrive {
+  0% {
+    transform: scale(0.4) translateY(-10px);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pi7UnlockReveal {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pi7Shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}

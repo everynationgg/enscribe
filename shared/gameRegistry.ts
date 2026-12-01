@@ -67,6 +67,17 @@ export const REGISTERED_GAMES: GameModuleDescriptor[] = [
     minPlayers: 1,
     maxPlayers: 1,
   },
+  {
+    id: 'pieceit',
+    slug: 'pieceit',
+    name: 'PieceIt',
+    tagline: 'Clear lines. Collect letters. Solve the clue!',
+    status: 'playable',
+    badgeText: 'NEW',
+    supportedModes: ['solo'],
+    minPlayers: 1,
+    maxPlayers: 1,
+  },
 ];
 
 export const HUB_GAME_TILES: HubGameTile[] = [
@@ -129,5 +140,15 @@ export const HUB_GAME_TILES: HubGameTile[] = [
     badgeText: 'NEW',
     themeVariant: 'crushit',
     gameId: 'crushit',
+  },
+  {
+    id: 'tile_pieceit',
+    slug: 'pieceit',
+    name: 'PieceIt',
+    tagline: 'Clear lines. Collect letters. Solve the clue!',
+    status: 'playable',
+    badgeText: 'NEW',
+    themeVariant: 'pieceit',
+    gameId: 'pieceit',
   },
 ];

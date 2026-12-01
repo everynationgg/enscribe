@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 interface GameEntryAnimationProps {
-  gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit';
+  gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'pieceit';
   onComplete: () => void;
 }
 
@@ -47,10 +47,11 @@ export const GameEntryAnimation: React.FC<GameEntryAnimationProps> = ({
   const isTwistIt = gameId === 'twistit';
   const isChangeIt = gameId === 'changeit';
   const isCrushIt = gameId === 'crushit';
+  const isPieceIt = gameId === 'pieceit';
 
   return (
     <div
-      className={`ens-intro-overlay ${isGridIt || isGuessIt || isTwistIt || isChangeIt || isCrushIt ? 'is-gridit' : 'is-chainit'}`}
+      className={`ens-intro-overlay ${isGridIt || isGuessIt || isTwistIt || isChangeIt || isCrushIt || isPieceIt ? 'is-gridit' : 'is-chainit'}`}
       role="status"
       aria-live="polite"
       aria-label={
@@ -64,14 +65,55 @@ export const GameEntryAnimation: React.FC<GameEntryAnimationProps> = ({
                 ? 'Entering ChangeIt'
                 : isCrushIt
                   ? 'Entering CrushIt'
-                  : 'Entering ChainIt'
+                  : isPieceIt
+                    ? 'Entering PieceIt'
+                    : 'Entering ChainIt'
       }
     >
       <div className="ens-sky-sparkles" aria-hidden="true" />
       <div className="ens-intro-ambient-ring" aria-hidden="true" />
 
       <div className="ens-intro-stage">
-        {isCrushIt ? (
+        {isPieceIt ? (
+          <>
+            <div
+              aria-hidden="true"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                height: 44,
+                borderRadius: 12,
+                padding: '0 4px',
+                background: 'linear-gradient(180deg, #5efce8 0%, #22d3ee 52%, #0891b2 100%)',
+                border: '2px solid #a5f3fc',
+                boxShadow: '0 8px 24px rgba(34, 211, 238, 0.5)',
+              }}
+            >
+              {[0, 1, 2, 3, 4].map((idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    width: 38,
+                    height: 36,
+                    borderLeft: idx > 0 ? '1.5px solid rgba(6, 78, 99, 0.28)' : 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 900,
+                    fontSize: 20,
+                    color: '#132a4a',
+                  }}
+                >
+                  {idx === 4 ? 'C' : ''}
+                </div>
+              ))}
+            </div>
+            <div className="ens-intro-wordmark-wrap">
+              <div className="ens-intro-gridit-logo">PieceIt</div>
+              <div className="ens-intro-tagline">Clear lines. Collect letters. Solve the clue!</div>
+            </div>
+          </>
+        ) : isCrushIt ? (
           <>
             <div style={{ display: 'flex', gap: 6 }} aria-hidden="true">
               {CRUSHIT_INTRO_TILES.map((t, i) => (

@@ -22,6 +22,7 @@ const HUB_CARD_ART: Record<string, { src: string; glow: string }> = {
   twistit: { src: '/art/hub-card-twistit.png', glow: 'glow-twistit' },
   changeit: { src: '/art/hub-card-changeit.png', glow: 'glow-changeit' },
   crushit: { src: '/art/hub-card-crushit.png', glow: 'glow-crushit' },
+  pieceit: { src: '/art/hub-card-pieceit.png', glow: 'glow-pieceit' },
 };
 
 export const EnscribeHubScreen: React.FC<EnscribeHubScreenProps> = ({
