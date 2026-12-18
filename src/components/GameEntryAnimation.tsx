@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 interface GameEntryAnimationProps {
-  gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'pieceit';
+  gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'pieceit' | 'fuseit';
   onComplete: () => void;
 }
 
@@ -48,10 +48,11 @@ export const GameEntryAnimation: React.FC<GameEntryAnimationProps> = ({
   const isChangeIt = gameId === 'changeit';
   const isCrushIt = gameId === 'crushit';
   const isPieceIt = gameId === 'pieceit';
+  const isFuseIt = gameId === 'fuseit';
 
   return (
     <div
-      className={`ens-intro-overlay ${isGridIt || isGuessIt || isTwistIt || isChangeIt || isCrushIt || isPieceIt ? 'is-gridit' : 'is-chainit'}`}
+      className={`ens-intro-overlay ${isGridIt || isGuessIt || isTwistIt || isChangeIt || isCrushIt || isPieceIt || isFuseIt ? 'is-gridit' : 'is-chainit'}`}
       role="status"
       aria-live="polite"
       aria-label={
@@ -67,14 +68,28 @@ export const GameEntryAnimation: React.FC<GameEntryAnimationProps> = ({
                   ? 'Entering CrushIt'
                   : isPieceIt
                     ? 'Entering PieceIt'
-                    : 'Entering ChainIt'
+                    : isFuseIt
+                      ? 'Entering FuseIt'
+                      : 'Entering ChainIt'
       }
     >
       <div className="ens-sky-sparkles" aria-hidden="true" />
       <div className="ens-intro-ambient-ring" aria-hidden="true" />
 
       <div className="ens-intro-stage">
-        {isPieceIt ? (
+        {isFuseIt ? (
+          <>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }} aria-hidden="true">
+              <img src="/art/fuseit/candy-2-mint.png" alt="" style={{ width: 52, height: 52, objectFit: 'contain' }} />
+              <img src="/art/fuseit/candy-5-bonbon.png" alt="" style={{ width: 64, height: 64, objectFit: 'contain' }} />
+              <img src="/art/fuseit/candy-7-cake.png" alt="" style={{ width: 58, height: 58, objectFit: 'contain' }} />
+            </div>
+            <div className="ens-intro-wordmark-wrap">
+              <div className="ens-intro-gridit-logo">FuseIt</div>
+              <div className="ens-intro-tagline">Drop, merge &amp; fuse sweet candy words!</div>
+            </div>
+          </>
+        ) : isPieceIt ? (
           <>
             <div
               aria-hidden="true"

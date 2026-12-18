@@ -65,6 +65,11 @@ import {
   PieceItProgressionState,
   PieceItStageResultPayload,
 } from '../../shared/pieceit/types';
+import {
+  FuseItEndlessResultPayload,
+  FuseItProgressionState,
+  FuseItStageResultPayload,
+} from '../../shared/fuseit/types';
 
 const DEFAULT_PROD_API_BASE_URL = 'https://enscribe-game.fly.dev';
 const envApiBase = (
@@ -908,6 +913,28 @@ export const api = {
   recordPieceItStageResult: (playerId: string, payload: PieceItStageResultPayload) =>
     request<PieceItProgressionState>(
       `/api/pieceit/progress/${encodeURIComponent(playerId)}/stage`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
+
+  // ==================== FUSEIT PROGRESSION ====================
+  getFuseItProgress: (playerId: string) =>
+    request<FuseItProgressionState>(
+      `/api/fuseit/progress/${encodeURIComponent(playerId)}`
+    ),
+  recordFuseItStageResult: (playerId: string, payload: FuseItStageResultPayload) =>
+    request<FuseItProgressionState>(
+      `/api/fuseit/progress/${encodeURIComponent(playerId)}/stage`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    ),
+  recordFuseItEndlessResult: (playerId: string, payload: FuseItEndlessResultPayload) =>
+    request<FuseItProgressionState>(
+      `/api/fuseit/progress/${encodeURIComponent(playerId)}/endless`,
       {
         method: 'POST',
         body: JSON.stringify(payload),

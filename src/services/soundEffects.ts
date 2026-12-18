@@ -124,3 +124,26 @@ export const crushItSfx = {
     });
   },
 };
+
+export const fuseItSfx = {
+  drop(): void {
+    playTone(270, 0.08, 'sine', 0.055, 0, 220);
+  },
+  merge(tierIndex = 1): void {
+    const base = 360 + Math.min(tierIndex, 7) * 58;
+    playTone(base, 0.14, 'triangle', 0.08, 0, base * 1.25);
+  },
+  compoundPop(): void {
+    [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+      playTone(n, 0.15, 'triangle', 0.08, idx * 0.05);
+    });
+  },
+  powerUp(): void {
+    playTone(580, 0.12, 'triangle', 0.075, 0, 760);
+  },
+  overflow(): void {
+    [340, 260, 180].forEach((n, idx) => {
+      playTone(n, 0.2, 'sawtooth', 0.055, idx * 0.1);
+    });
+  },
+};

@@ -1,0 +1,697 @@
+/* ==================== FUSEIT — AAA CANDY KINGDOM DROP & MERGE WORD PUZZLE ==================== */
+
+.fi8-shell {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(11, 21, 88, 0.72) 0%, rgba(28, 28, 108, 0.52) 55%, rgba(22, 16, 76, 0.84) 100%),
+    url('/art/fuseit/bg-candy-kingdom.jpg') center bottom / cover no-repeat;
+  color: #ffffff;
+  font-family: var(--font-ui);
+}
+
+.fi8-play-shell {
+  position: relative;
+  flex: 1;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-top: max(6px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background:
+    linear-gradient(180deg, rgba(10, 20, 84, 0.42) 0%, rgba(24, 24, 96, 0.16) 45%, rgba(20, 14, 70, 0.56) 100%),
+    url('/art/fuseit/bg-candy-kingdom.jpg') center bottom / cover no-repeat;
+  color: #ffffff;
+  overscroll-behavior: none;
+}
+
+.fi8-play-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+/* ---------- Topbar ---------- */
+.fi8-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fi8-topbar-left,
+.fi8-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.fi8-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 2px solid #f7d26c;
+  background: linear-gradient(180deg, #4b7cf5 0%, #1e3a9a 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(7, 12, 48, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  padding: 0;
+}
+
+.fi8-icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.fi8-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fi8-brand-crown {
+  width: 28px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.fi8-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
+.fi8-brand-enscribe {
+  font-size: 9px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fde68a;
+}
+
+.fi8-brand-title {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(10, 12, 52, 0.7);
+}
+
+.fi8-brand-title-it {
+  color: #ffd84a;
+}
+
+.fi8-star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 2px solid #f7d26c;
+  background: rgba(24, 22, 86, 0.82);
+  font-size: 12px;
+  font-weight: 900;
+  color: #fde68a;
+  box-shadow: 0 4px 10px rgba(7, 10, 44, 0.45);
+}
+
+/* ---------- Gilded Satin Objective / Score Ribbon ---------- */
+.fi8-ribbon {
+  width: 100%;
+  border-radius: 18px;
+  border: 2px solid #f7d26c;
+  background: linear-gradient(96deg, rgba(184, 59, 146, 0.94) 0%, rgba(155, 67, 184, 0.94) 48%, rgba(60, 83, 184, 0.94) 100%);
+  box-shadow: 0 8px 20px rgba(8, 12, 48, 0.55), inset 0 1.5px 0 rgba(255, 245, 200, 0.55);
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fi8-ribbon-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fde047;
+  color: #451a03;
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fi8-ribbon-goal {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 3px;
+  text-shadow: 0 1.5px 4px rgba(24, 8, 56, 0.65);
+}
+
+.fi8-ribbon-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.fi8-score-block {
+  text-align: right;
+  line-height: 1.05;
+}
+
+.fi8-score-label {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e0e7ff;
+}
+
+.fi8-score-value {
+  font-size: 19px;
+  font-weight: 900;
+  color: #fef08a;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 6px rgba(15, 10, 48, 0.6);
+}
+
+.fi8-next-orb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fi8-next-orb-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid #f8d572;
+  background: rgba(18, 20, 78, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.fi8-next-orb-ring img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.fi8-next-pill {
+  margin-top: -5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #171554;
+  border: 1px solid #f8d572;
+  font-size: 8px;
+  font-weight: 900;
+  color: #fde68a;
+  text-transform: uppercase;
+}
+
+/* ---------- Jar Canvas Wrap ---------- */
+.fi8-jar-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fi8-jar-canvas {
+  width: 100%;
+  max-width: 380px;
+  max-height: 100%;
+  aspect-ratio: 376 / 408;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.fi8-jar-canvas.is-remove-mode {
+  cursor: pointer;
+}
+
+/* ---------- Filigree 8-Candy Evolution Tray ---------- */
+.fi8-tray {
+  width: 100%;
+  border-radius: 16px;
+  border: 2px solid #e7be62;
+  background: linear-gradient(180deg, rgba(46, 36, 108, 0.9) 0%, rgba(22, 18, 70, 0.95) 100%);
+  box-shadow: 0 6px 16px rgba(8, 8, 40, 0.55), inset 0 1px 0 rgba(255, 246, 210, 0.45);
+  padding: 6px 6px 5px;
+  flex-shrink: 0;
+}
+
+.fi8-ladder-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  align-items: end;
+}
+
+.fi8-ladder-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fi8-ladder-cell.is-reached {
+  opacity: 1;
+}
+
+.fi8-ladder-cell.is-goal {
+  opacity: 1;
+}
+
+.fi8-ladder-icon-wrap {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fi8-ladder-cell.is-goal .fi8-ladder-icon-wrap {
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.7) 0%, rgba(254, 240, 138, 0) 74%);
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.65);
+}
+
+.fi8-ladder-icon {
+  object-fit: contain;
+}
+
+.fi8-ladder-word {
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #e2e8f0;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fi8-ladder-cell.is-goal .fi8-ladder-word {
+  color: #fde047;
+  font-weight: 900;
+}
+
+.fi8-compound-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.fi8-compound-chip {
+  background: rgba(15, 18, 66, 0.72);
+  border: 1px solid rgba(247, 210, 108, 0.45);
+  border-radius: 10px;
+  padding: 3px 4px;
+  text-align: center;
+}
+
+.fi8-compound-roots {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #cbd5ff;
+  line-height: 1.1;
+}
+
+.fi8-compound-result {
+  font-size: 9px;
+  font-weight: 900;
+  color: #fde047;
+  line-height: 1.15;
+}
+
+/* ---------- Jeweled Power-Up Medallions Dock ---------- */
+.fi8-medallion-dock {
+  width: 100%;
+  border-radius: 18px;
+  border: 2px solid #e7be62;
+  background: linear-gradient(180deg, rgba(34, 46, 128, 0.94) 0%, rgba(16, 24, 82, 0.98) 100%);
+  box-shadow: 0 -4px 18px rgba(8, 10, 44, 0.55), inset 0 1.5px 0 rgba(255, 244, 198, 0.4);
+  padding: 6px 10px 7px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fi8-medallion-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  color: #fef08a;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.fi8-medallion-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.fi8-medallion-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.fi8-medallion-orb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 2.5px solid #f8d572;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(8, 10, 48, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+}
+
+.fi8-medallion-orb.is-universal {
+  background: radial-gradient(circle at 35% 30%, #fff7cc 0%, #f472b6 42%, #8b5cf6 76%, #38bdf8 100%);
+}
+
+.fi8-medallion-orb.is-swap {
+  background: radial-gradient(circle at 35% 30%, #bae6fd 0%, #3b82f6 52%, #1d4ed8 100%);
+}
+
+.fi8-medallion-orb.is-remove {
+  background: radial-gradient(circle at 35% 30%, #f5d0fe 0%, #a855f7 52%, #581c87 100%);
+}
+
+.fi8-medallion-btn.is-active .fi8-medallion-orb {
+  box-shadow: 0 0 0 3px #fde047, 0 0 18px rgba(253, 224, 71, 0.8);
+}
+
+.fi8-medallion-count {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #171554;
+  border: 2px solid #f8d572;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fi8-medallion-label {
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Stage Select Screen ---------- */
+.fi8-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px max(24px, env(safe-area-inset-bottom));
+}
+
+.fi8-select-inner {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fi8-endless-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.fi8-endless-card {
+  position: relative;
+  border-radius: 20px;
+  border: 2px solid #f7d26c;
+  padding: 12px;
+  text-align: left;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(8, 10, 48, 0.5);
+  transition: transform 0.14s ease;
+}
+
+.fi8-endless-card:active {
+  transform: scale(0.97);
+}
+
+.fi8-endless-card.is-ladder {
+  background: linear-gradient(135deg, rgba(219, 39, 119, 0.92) 0%, rgba(124, 58, 237, 0.94) 100%);
+}
+
+.fi8-endless-card.is-compound {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.92) 0%, rgba(79, 70, 229, 0.94) 100%);
+}
+
+.fi8-diff-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(247, 210, 108, 0.55);
+  background: rgba(18, 22, 82, 0.85);
+}
+
+.fi8-diff-tab {
+  border: none;
+  border-radius: 12px;
+  padding: 8px 6px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #cbd5ff;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fi8-diff-tab.is-active {
+  background: linear-gradient(180deg, #ffe26a 0%, #f59e0b 100%);
+  color: #3b1700;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.fi8-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.fi8-stage-card {
+  border-radius: 18px;
+  border: 1.5px solid rgba(247, 210, 108, 0.52);
+  background: linear-gradient(180deg, rgba(46, 54, 156, 0.88) 0%, rgba(22, 28, 102, 0.94) 100%);
+  padding: 10px 11px;
+  text-align: left;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 6px 16px rgba(8, 10, 44, 0.45);
+  transition: transform 0.12s ease;
+}
+
+.fi8-stage-card:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.fi8-stage-card:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* ---------- Modal Overlay ---------- */
+.fi8-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(8, 10, 42, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+@keyframes fi8ModalPop {
+  0% { opacity: 0; transform: scale(0.84) translateY(14px); }
+  70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.fi8-modal-card {
+  width: 100%;
+  max-width: 310px;
+  border-radius: 28px;
+  border: 2.5px solid #f7d26c;
+  background: linear-gradient(180deg, rgba(64, 46, 162, 0.96) 0%, rgba(22, 24, 86, 0.98) 100%);
+  box-shadow: 0 22px 48px rgba(4, 6, 32, 0.78), inset 0 2px 0 rgba(255, 245, 200, 0.35);
+  padding: 22px 20px 20px;
+  text-align: center;
+  animation: fi8ModalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fi8-modal-hero-img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(253, 224, 71, 0.35));
+}
+
+.fi8-modal-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fi8-modal-title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 900;
+  color: #fef08a;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(10, 8, 42, 0.65);
+}
+
+.fi8-modal-score-pill {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(15, 18, 66, 0.75);
+  border: 1.5px solid rgba(247, 210, 108, 0.48);
+  margin-bottom: 18px;
+}
+
+.fi8-modal-score-num {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.fi8-modal-score-lbl {
+  font-size: 10px;
+  font-weight: 900;
+  color: #cbd5ff;
+  letter-spacing: 0.08em;
+}
+
+.fi8-modal-bonus-tag {
+  font-size: 11px;
+  font-weight: 900;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.fi8-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fi8-modal-sub-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.fi8-btn-gold {
+  width: 100%;
+  border-radius: 16px;
+  border: 2px solid #fef9c3;
+  background: linear-gradient(180deg, #ffe26a 0%, #f59e0b 100%);
+  color: #3b1700;
+  font-size: 15px;
+  font-weight: 900;
+  padding: 12px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b45309, 0 8px 18px rgba(245, 158, 11, 0.4);
+  transition: transform 0.1s ease;
+}
+
+.fi8-btn-gold:active {
+  transform: translateY(2px);
+}
+
+.fi8-btn-glass {
+  width: 100%;
+  border-radius: 14px;
+  border: 1.5px solid rgba(203, 213, 255, 0.45);
+  background: linear-gradient(180deg, rgba(64, 74, 178, 0.78) 0%, rgba(30, 38, 120, 0.92) 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.1s ease;
+}
+
+.fi8-btn-glass:active {
+  transform: scale(0.96);
+}
+
+/* Hub Card Glow */
+.glow-fuseit {
+  box-shadow: 0 10px 26px rgba(240, 74, 191, 0.42), 0 0 0 2px rgba(253, 224, 71, 0.65);
+}

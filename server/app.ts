@@ -63,6 +63,7 @@ import {
 } from './games/changeit/ChangeItStateStore.js';
 import { CrushItStateStore } from './games/crushit/CrushItStateStore.js';
 import { PieceItStateStore } from './games/pieceit/PieceItStateStore.js';
+import { FuseItStateStore } from './games/fuseit/FuseItStateStore.js';
 import { getChangeItServerData } from './games/changeit/serverVocab.js';
 import { ChangeItRoom } from '../shared/changeit/types.js';
 import { TwistItRoomView } from '../shared/twistit/types.js';
@@ -219,6 +220,10 @@ export function createEnscribeApp(
   });
 
   const pieceItStore = new PieceItStateStore({
+    forceLocalMemory: options.forceLocalGuestMemory,
+  });
+
+  const fuseItStore = new FuseItStateStore({
     forceLocalMemory: options.forceLocalGuestMemory,
   });
 
@@ -3501,6 +3506,64 @@ export function createEnscribeApp(
         piecesPlaced: Number(body.piecesPlaced) || 1,
         linesCleared: Number(body.linesCleared) || 0,
         wrongGuesses: Number(body.wrongGuesses) || 0,
+      });
+      res.json(updated);
+    })
+  );
+
+  // ==================== FUSEIT PROGRESSION ====================
+  app.get(
+    '/api/fuseit/progress/:playerId',
+    handleGridItApi(async (req, res) => {
+      const playerId = String(req.params.playerId || '').trim();
+      if (!playerId) {
+        res.status(400).json({ error: 'playerId is required' });
+        return;
+      }
+      res.json(await fuseItStore.getProgress(playerId));
+    })
+  );
+
+  app.post(
+    '/api/fuseit/progress/:playerId/stage',
+    handleGridItApi(async (req, res) => {
+      const playerId = String(req.params.playerId || '').trim();
+      if (!playerId) {
+        res.status(400).json({ error: 'playerId is required' });
+        return;
+      }
+      const body = req.body ?? {};
+      const stageNumber = Number(body.stageNumber);
+      if (!Number.isInteger(stageNumber) || stageNumber < 1 || stageNumber > 30) {
+        res.status(400).json({ error: 'stageNumber must be between 1 and 30' });
+        return;
+      }
+      const updated = await fuseItStore.recordStageResult(playerId, {
+        stageNumber,
+        completed: Boolean(body.completed),
+        score: Number(body.score) || 0,
+        stars: Number(body.stars) || 0,
+        highestTier: Number(body.highestTier) || 0,
+        compoundsMade: Number(body.compoundsMade) || 0,
+      });
+      res.json(updated);
+    })
+  );
+
+  app.post(
+    '/api/fuseit/progress/:playerId/endless',
+    handleGridItApi(async (req, res) => {
+      const playerId = String(req.params.playerId || '').trim();
+      if (!playerId) {
+        res.status(400).json({ error: 'playerId is required' });
+        return;
+      }
+      const body = req.body ?? {};
+      const updated = await fuseItStore.recordEndlessResult(playerId, {
+        mode: body.mode === 'compound' ? 'compound' : 'ladder',
+        score: Number(body.score) || 0,
+        highestTier: Number(body.highestTier) || 0,
+        compoundsMade: Number(body.compoundsMade) || 0,
       });
       res.json(updated);
     })

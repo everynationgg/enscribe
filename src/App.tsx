@@ -39,6 +39,9 @@ import {
   ChainItPracticeConfig,
   CrushItProgressionState,
   PieceItProgressionState,
+  FuseItMode,
+  FuseItProgressionState,
+  FuseItThemeId,
 } from '../shared/types';
 import {
   createDefaultCrushItProgress,
@@ -54,6 +57,14 @@ import {
 } from './games/pieceit/progressionStore';
 import { PieceItStageSelectScreen } from './screens/pieceit/PieceItStageSelectScreen';
 import { PieceItGameplayScreen } from './screens/pieceit/PieceItGameplayScreen';
+import {
+  createDefaultFuseItProgress,
+  loadFuseItProgressSynced,
+  recordFuseItEndlessResultSynced,
+  recordFuseItStageResultSynced,
+} from './games/fuseit/progressionStore';
+import { FuseItStageSelectScreen } from './screens/fuseit/FuseItStageSelectScreen';
+import { FuseItGameplayScreen } from './screens/fuseit/FuseItGameplayScreen';
 import {
   ALL_CHANGEIT_ADVENTURE_STAGES,
 } from '../shared/changeit/adventureCatalog';
@@ -160,7 +171,9 @@ import { GameplayScreen } from './screens/GameplayScreen';
 
 type ActiveRoute =
   | { view: 'hub' }
-  | { view: 'game_intro'; gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'pieceit' }
+  | { view: 'game_intro'; gameId: 'chain_clash' | 'gridit' | 'guessit' | 'twistit' | 'changeit' | 'crushit' | 'pieceit' | 'fuseit' }
+  | { view: 'fuseit_stages' }
+  | { view: 'fuseit_play'; stageNumber: number | null; endlessMode: FuseItMode; endlessThemeId: FuseItThemeId }
   | { view: 'pieceit_stages' }
   | { view: 'pieceit_play'; stageNumber: number }
   | { view: 'crushit_stages' }
@@ -297,6 +310,9 @@ export const App: React.FC = () => {
   );
   const [pieceItProgression, setPieceItProgression] = useState<PieceItProgressionState>(() =>
     createDefaultPieceItProgress('guest')
+  );
+  const [fuseItProgression, setFuseItProgression] = useState<FuseItProgressionState>(() =>
+    createDefaultFuseItProgress('guest')
   );
 
   const [templates, setTemplates] = useState<Template[]>([]);
@@ -559,9 +575,14 @@ export const App: React.FC = () => {
         current.view === 'twistit_home' ||
         current.view === 'changeit_home' ||
         current.view === 'crushit_stages' ||
-        current.view === 'pieceit_stages'
+        current.view === 'pieceit_stages' ||
+        current.view === 'fuseit_stages'
       ) {
         setRoute({ view: 'hub' });
+        return;
+      }
+      if (current.view === 'fuseit_play') {
+        setRoute({ view: 'fuseit_stages' });
         return;
       }
       if (current.view === 'crushit_play') {
@@ -761,6 +782,14 @@ export const App: React.FC = () => {
     ) {
       loadPieceItProgressSynced(activeProfileId, Boolean(playerSession?.isOffline || isOffline))
         .then(setPieceItProgression)
+        .catch(() => undefined);
+    }
+    if (
+      activeProfileId &&
+      (route.view === 'fuseit_stages' || route.view === 'fuseit_play')
+    ) {
+      loadFuseItProgressSynced(activeProfileId)
+        .then(setFuseItProgression)
         .catch(() => undefined);
     }
   }, [activeProfileId, playerSession?.isOffline, isOffline, route.view]);
@@ -2036,9 +2065,71 @@ export const App: React.FC = () => {
               setRoute({ view: 'crushit_stages' });
             } else if (route.gameId === 'pieceit') {
               setRoute({ view: 'pieceit_stages' });
+            } else if (route.gameId === 'fuseit') {
+              setRoute({ view: 'fuseit_stages' });
             } else {
               setRoute({ view: 'tab', tab: 'home' });
             }
+          }}
+        />
+      );
+    }
+
+    if (route.view === 'fuseit_stages') {
+      return (
+        <FuseItStageSelectScreen
+          progression={fuseItProgression}
+          onExitToHub={() => setRoute({ view: 'hub' })}
+          onPlayStage={(stageNumber) =>
+            setRoute({
+              view: 'fuseit_play',
+              stageNumber,
+              endlessMode: 'ladder',
+              endlessThemeId: 'candy_shop',
+            })
+          }
+          onPlayEndless={(endlessMode, endlessThemeId) =>
+            setRoute({
+              view: 'fuseit_play',
+              stageNumber: null,
+              endlessMode,
+              endlessThemeId,
+            })
+          }
+        />
+      );
+    }
+
+    if (route.view === 'fuseit_play') {
+      return (
+        <FuseItGameplayScreen
+          key={
+            route.stageNumber !== null
+              ? `fuseit-stage-${route.stageNumber}`
+              : `fuseit-endless-${route.endlessMode}-${route.endlessThemeId}`
+          }
+          stageNumber={route.stageNumber}
+          endlessMode={route.endlessMode}
+          endlessThemeId={route.endlessThemeId}
+          progression={fuseItProgression}
+          onBackToStages={() => setRoute({ view: 'fuseit_stages' })}
+          onSelectStage={(nextStageNumber) =>
+            setRoute({
+              view: 'fuseit_play',
+              stageNumber: nextStageNumber,
+              endlessMode: 'ladder',
+              endlessThemeId: 'candy_shop',
+            })
+          }
+          onStageFinished={(payload) => {
+            recordFuseItStageResultSynced(playerSession.playerId, payload)
+              .then(setFuseItProgression)
+              .catch(() => undefined);
+          }}
+          onEndlessFinished={(payload) => {
+            recordFuseItEndlessResultSynced(playerSession.playerId, payload)
+              .then(setFuseItProgression)
+              .catch(() => undefined);
           }}
         />
       );

@@ -78,6 +78,17 @@ export const REGISTERED_GAMES: GameModuleDescriptor[] = [
     minPlayers: 1,
     maxPlayers: 1,
   },
+  {
+    id: 'fuseit',
+    slug: 'fuseit',
+    name: 'FuseIt',
+    tagline: 'Drop, merge & fuse sweet candy words across 30 stages & Endless!',
+    status: 'playable',
+    badgeText: 'NEW',
+    supportedModes: ['solo'],
+    minPlayers: 1,
+    maxPlayers: 1,
+  },
 ];
 
 export const HUB_GAME_TILES: HubGameTile[] = [
@@ -150,5 +161,15 @@ export const HUB_GAME_TILES: HubGameTile[] = [
     badgeText: 'NEW',
     themeVariant: 'pieceit',
     gameId: 'pieceit',
+  },
+  {
+    id: 'tile_fuseit',
+    slug: 'fuseit',
+    name: 'FuseIt',
+    tagline: 'Drop, merge & fuse sweet candy words!',
+    status: 'playable',
+    badgeText: 'NEW',
+    themeVariant: 'fuseit',
+    gameId: 'fuseit',
   },
 ];

@@ -10,6 +10,7 @@ import './styles/twistit.css';
 import './styles/changeit.css';
 import './styles/crushit.css';
 import './styles/pieceit.css';
+import './styles/fuseit.css';
 
 if ('serviceWorker' in navigator && !Capacitor.isNativePlatform()) {
   window.addEventListener('load', () => {

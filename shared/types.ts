@@ -5,7 +5,8 @@ export type GameModuleId =
   | 'twistit'
   | 'changeit'
   | 'crushit'
-  | 'pieceit';
+  | 'pieceit'
+  | 'fuseit';
 
 export interface GameModuleDescriptor {
   id: GameModuleId;
@@ -34,6 +35,7 @@ export interface HubGameTile {
     | 'changeit'
     | 'crushit'
     | 'pieceit'
+    | 'fuseit'
     | 'coming_soon';
   gameId?: GameModuleId;
 }
@@ -42,6 +44,7 @@ export * from './twistit/types.js';
 export * from './changeit/types.js';
 export * from './crushit/types.js';
 export * from './pieceit/types.js';
+export * from './fuseit/types.js';
 
 export interface GuestSession {
   sessionId: string;
